@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, LogOut } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { toolboxProjects, type ToolboxProject } from "@/lib/data/toolbox";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default async function ToolboxPage() {
   if (!(await isToolboxAuthenticated())) {
     return (
-      <section className="container-page flex min-h-[70dvh] items-center justify-center py-20">
+      <section className="container-page flex min-h-dvh flex-col items-center justify-center gap-6 py-20">
         <Card className="w-full max-w-sm p-8">
           <h1 className="text-2xl font-semibold tracking-tight">Toolbox</h1>
           <p className="mt-1 mb-6 text-sm text-[var(--muted-foreground)]">
@@ -25,12 +26,13 @@ export default async function ToolboxPage() {
           </p>
           <LoginForm />
         </Card>
+        <QuitButton />
       </section>
     );
   }
 
   return (
-    <section className="container-page py-20 md:py-28">
+    <section className="container-page py-12 md:py-16">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight">
@@ -40,12 +42,15 @@ export default async function ToolboxPage() {
             Accès rapide à mes projets.
           </p>
         </div>
-        <form action={logout}>
-          <Button type="submit" variant="outline" size="sm">
-            <LogOut />
-            Déconnexion
-          </Button>
-        </form>
+        <div className="flex items-center gap-2">
+          <form action={logout}>
+            <Button type="submit" variant="ghost" size="sm">
+              <LogOut />
+              Déconnexion
+            </Button>
+          </form>
+          <QuitButton />
+        </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,6 +59,17 @@ export default async function ToolboxPage() {
         ))}
       </div>
     </section>
+  );
+}
+
+function QuitButton() {
+  return (
+    <Button asChild variant="outline" size="sm">
+      <Link href="/">
+        <ArrowLeft />
+        Quitter
+      </Link>
+    </Button>
   );
 }
 

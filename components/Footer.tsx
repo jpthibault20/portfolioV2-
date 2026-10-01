@@ -8,7 +8,17 @@ export function Footer() {
     <footer className="relative border-t border-[var(--border)] mt-24">
       <div className="container-page py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <p className="text-sm text-[var(--muted-foreground)] text-center md:text-left">
-          © {new Date().getFullYear()} {siteConfig.name}. Conçu &amp; codé avec
+          {/* Accès discret à l'espace privé */}
+          <Link
+            href="/toolsbox"
+            prefetch={false}
+            tabIndex={-1}
+            aria-hidden
+            className="cursor-text"
+          >
+            ©
+          </Link>{" "}
+          {new Date().getFullYear()} {siteConfig.name}. Conçu &amp; codé avec
           soin depuis le Grand Est.
         </p>
         <div className="flex items-center gap-1">

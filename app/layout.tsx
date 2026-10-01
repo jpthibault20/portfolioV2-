@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { HideOnToolbox } from "@/components/HideOnToolbox";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -70,9 +71,15 @@ export default function RootLayout({
       >
         <Providers>
           <AnimatedBackground />
-          <Navbar />
-          <main className="pt-16">{children}</main>
-          <Footer />
+          <HideOnToolbox>
+            <Navbar />
+            {/* Compense la hauteur de la navbar fixe */}
+            <div aria-hidden className="h-16" />
+          </HideOnToolbox>
+          <main>{children}</main>
+          <HideOnToolbox>
+            <Footer />
+          </HideOnToolbox>
           <Toaster />
         </Providers>
       </body>
