@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, LogOut } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { toolboxProjects, type ToolboxProject } from "@/lib/data/toolbox";
 import { isToolboxAuthenticated } from "@/lib/toolbox-auth";
-import { logout } from "./actions";
 import { LoginForm } from "./LoginForm";
 
 export const dynamic = "force-dynamic";
@@ -42,15 +41,7 @@ export default async function ToolboxPage() {
             Accès rapide à mes projets.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <form action={logout}>
-            <Button type="submit" variant="ghost" size="sm">
-              <LogOut />
-              Déconnexion
-            </Button>
-          </form>
-          <QuitButton />
-        </div>
+        <QuitButton />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
