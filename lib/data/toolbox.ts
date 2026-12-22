@@ -23,10 +23,10 @@ export const toolboxProjects: ToolboxProject[] = [
     accent: "accent",
   },
   {
-    slug: "stockelec",
-    name: "StockElec",
-    description: "Gestion de stock de composants électroniques.",
-    url: "https://stockelec.example.com",
+    slug: "SPM_poi",
+    name: "SPM_poi",
+    description: "Carte pour l'organisation d'une course ",
+    url: "https://spm.jp-developpement.com",
     accent: "primary",
   },
 ];
